@@ -8,9 +8,9 @@ export function useLiveTable<T>(load: () => Promise<T>, tables: string[]) {
   loadRef.current = load
   const seq = useRef(0)
 
-  const reload = useCallback(() => {
+  const reload = useCallback((): Promise<void> => {
     const id = ++seq.current
-    loadRef
+    return loadRef
       .current()
       .then((d) => {
         if (id === seq.current) {

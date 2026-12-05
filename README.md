@@ -15,7 +15,9 @@ el ganador de cada cata y se mantiene un ranking global.
 3. Ve a **SQL Editor → New query**, pega el contenido entero de
    [`supabase/schema.sql`](supabase/schema.sql).
    **Antes de ejecutarlo**, cambia `CAMBIA-ESTA-CLAVE` (última línea) por la clave
-   que compartirás con tu grupo, por ejemplo `tempranillo2026`. Pulsa **Run**.
+   que compartirás con tu grupo. Usa una clave **larga y difícil de adivinar**
+   (por ejemplo cuatro palabras al azar: `copa-roble-luna-trufa-83`): quien la
+   adivine podría ver y cambiar las notas. Pulsa **Run**.
 4. Ve a **Project Settings → API** (o *Data API*) y copia:
    - **Project URL** (algo como `https://abcd.supabase.co`)
    - **anon public key** (una cadena larga que empieza por `eyJ…` o `sb_publishable_…`)
@@ -50,6 +52,12 @@ Abre la dirección en el móvil y:
 - **Android (Chrome):** menú ⋮ → **Instalar aplicación**.
 
 La primera vez pide la clave del grupo y que elijas tu nombre.
+
+> ⚠️ **Importante:** en el plan gratuito, Supabase **pausa el proyecto tras ~7 días
+> sin uso**. Si quedáis cada varias semanas, el día de la cata la app dirá
+> "No se pudo conectar". Solución: entra en <https://supabase.com/dashboard>, abre el
+> proyecto y pulsa **Restore project** (tarda un par de minutos). Conviene hacerlo
+> un rato antes de la cata. Abrir la app al menos una vez por semana también evita la pausa.
 
 ## Cómo se usa
 

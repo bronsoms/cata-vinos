@@ -21,7 +21,7 @@ export default function App() {
       await ensureSession()
       const id = getMemberId()
       if (!id) return setState({ kind: 'welcome' })
-      const members = await listMembers().catch(() => [] as Member[])
+      const members = await listMembers()
       const me = members.find((m) => m.id === id)
       if (!me) {
         clearIdentity()

@@ -49,7 +49,13 @@ export default function Tasting({ id, me }: { id: string; me: Member }) {
     setOverrides((o) => ({ ...o, [wineId]: score }))
     try {
       await saveRating(wineId, me.id, score)
-      reload()
+      await reload()
+      // Ya tenemos el valor real: quitar el provisional si nadie lo ha cambiado entretanto
+      setOverrides((o) => {
+        if (o[wineId] !== score) return o
+        const { [wineId]: _drop, ...rest } = o
+        return rest
+      })
     } catch (e) {
       setOverrides((o) => {
         const { [wineId]: _drop, ...rest } = o

@@ -68,3 +68,15 @@ it('cata abierta muestra "Añadir vino"', async () => {
   render(<Tasting id="t1" me={me} />)
   expect(await screen.findByRole('button', { name: 'Añadir vino' })).toBeInTheDocument()
 })
+
+it('tras guardar, la estrella refleja el valor real de la base de datos', async () => {
+  m.listTastings.mockResolvedValue([tasting('open')])
+  m.listRatings.mockResolvedValueOnce([myRating]).mockResolvedValue([{ ...myRating, score: 3 }])
+  m.saveRating.mockResolvedValue()
+  render(<Tasting id="t1" me={me} />)
+  const mine = await screen.findByLabelText('Tu nota para Protos')
+  const star = mine.querySelectorAll('[data-testid="star"]')[4] as HTMLElement
+  star.getBoundingClientRect = () => ({ left: 0, width: 40, top: 0, height: 40, right: 40, bottom: 40, x: 0, y: 0, toJSON() {} })
+  fireEvent.click(star, { clientX: 30 })
+  await waitFor(() => expect(screen.getByLabelText('Nota 3,0 de 5', { selector: '[data-mine]' })).toBeInTheDocument())
+})
