@@ -4,6 +4,9 @@ import { clearIdentity, getMemberId, setMemberId } from './lib/identity'
 import { supabaseConfigured } from './lib/supabase'
 import type { Member } from './lib/types'
 import { useRoute } from './router'
+import GlobalRanking from './screens/GlobalRanking'
+import Home from './screens/Home'
+import Tasting from './screens/Tasting'
 import Welcome from './screens/Welcome'
 
 type State = { kind: 'loading' } | { kind: 'error'; message: string } | { kind: 'welcome' } | { kind: 'ready'; me: Member }
@@ -52,6 +55,8 @@ export default function App() {
   return <Screens me={state.me} route={route} onLogout={() => { clearIdentity(); setState({ kind: 'welcome' }) }} />
 }
 
-function Screens({ me }: { me: Member; route: ReturnType<typeof useRoute>; onLogout: () => void }) {
-  return <main className="page"><p>Hola, {me.name}</p></main>
+function Screens({ me, route, onLogout }: { me: Member; route: ReturnType<typeof useRoute>; onLogout: () => void }) {
+  if (route.name === 'tasting') return <Tasting key={route.id} id={route.id} me={me} />
+  if (route.name === 'global') return <GlobalRanking />
+  return <Home me={me} onLogout={onLogout} />
 }
