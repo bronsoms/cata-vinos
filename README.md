@@ -52,7 +52,7 @@ npm run build
 Arrastra la carpeta `dist/` a <https://app.netlify.com/drop>.
 </details>
 
-### 4. Instalarla en el móvil
+### 3. Instalarla en el móvil
 
 Abre la dirección en el móvil y:
 
