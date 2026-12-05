@@ -25,7 +25,20 @@ el ganador de cada cata y se mantiene un ranking global.
 > Para cambiar la clave más tarde: en el SQL Editor ejecuta
 > `update group_secret set key = 'nueva-clave';`
 
-### 2. Configurar y construir la app
+### 2. Publicarla en GitHub Pages (automático)
+
+El repositorio ya trae un flujo que construye y publica la app cada vez que cambia `main`.
+
+1. En GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+2. En **Settings → Secrets and variables → Actions → pestaña Variables → New repository variable**,
+   crea dos variables:
+   - `VITE_SUPABASE_URL` = la Project URL de Supabase
+   - `VITE_SUPABASE_ANON_KEY` = la anon public key
+   (La anon key es pública por diseño: la seguridad la ponen la clave del grupo y las reglas de la base de datos.)
+3. Ve a **Actions → Publicar en GitHub Pages → Run workflow** (o haz cualquier cambio en `main`).
+4. Al terminar, la app estará en `https://<tu-usuario>.github.io/cata-vinos/`.
+
+<details><summary>Alternativa: construirla a mano y subirla a Netlify</summary>
 
 Necesitas [Node.js](https://nodejs.org) 20 o superior.
 
@@ -36,13 +49,8 @@ npm install
 npm run build
 ```
 
-Se genera la carpeta `dist/` con la app lista.
-
-### 3. Publicarla (gratis)
-
-La forma más sencilla: **Netlify Drop**. Entra en <https://app.netlify.com/drop>
-y arrastra la carpeta `dist/`. Te da una dirección `https://…netlify.app` que ya
-puedes compartir. (También sirve Vercel, GitHub Pages o cualquier hosting estático.)
+Arrastra la carpeta `dist/` a <https://app.netlify.com/drop>.
+</details>
 
 ### 4. Instalarla en el móvil
 
